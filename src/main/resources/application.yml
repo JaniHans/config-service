@@ -10,9 +10,13 @@ server:
 spring:
   application:
     name: config-service
+
 cloud:
   config:
     server:
       git:
-        uri:
+        uri: "https://github.com/JaniHans/config-service"
         default-label: main
+        timeout: 5
+        clone-on-start: true
+        force-pull: true
