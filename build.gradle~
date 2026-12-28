@@ -37,3 +37,17 @@ dependencyManagement {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+bootBuildImage {
+	imageName = "${project.name}"
+	environment = ["BP_JVM_VERSION" : "27.*"]
+
+	// section to configure the connection with container registyr
+	docker {
+		// auth conf publishign to cotnainer registry values are passed as gradle properties
+		publishRegistry {
+			username = project.findProperty("registryUsername")
+			password = project.findProperty("registryToken")
+			url = project.findProperty("registryUrl")
+		}
+	}
+}
